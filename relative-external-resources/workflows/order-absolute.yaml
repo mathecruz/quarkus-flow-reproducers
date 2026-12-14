@@ -1,0 +1,17 @@
+# S2 (control): same schema, referenced by an ABSOLUTE file:// endpoint pointing
+# at the ConfigMap mount path. Expected today: registers and validates input.
+# Also used by S3 to observe whether a schema change in the ConfigMap is picked up.
+document:
+  dsl: '1.0.0'
+  namespace: spike
+  name: order-absolute
+  version: '1.0.0'
+input:
+  schema:
+    format: json
+    resource:
+      endpoint: file:///deployments/workflows/order-input.json
+do:
+  - accept:
+      set:
+        accepted: '${ .orderId }'

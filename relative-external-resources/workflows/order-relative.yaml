@@ -1,0 +1,17 @@
+# S1: input schema referenced by a RELATIVE endpoint, next to this file.
+# Expected today: registration fails with
+#   "Cannot load resource with path: order-input.json from classpath"
+document:
+  dsl: '1.0.0'
+  namespace: spike
+  name: order-relative
+  version: '1.0.0'
+input:
+  schema:
+    format: json
+    resource:
+      endpoint: order-input.json
+do:
+  - accept:
+      set:
+        accepted: '${ .orderId }'

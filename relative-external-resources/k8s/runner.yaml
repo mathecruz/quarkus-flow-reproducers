@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flow-runner
+  labels:
+    app: flow-runner
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flow-runner
+  template:
+    metadata:
+      labels:
+        app: flow-runner
+    spec:
+      containers:
+        - name: runner
+          image: quay.io/quarkiverse/quarkus-flow-runner:1.4.0-minimal
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          # Default runner config: follow-symlinks=false. ConfigMap entries are symlinks
+          # (file -> ..data/file), so the runner loads the real files under ..<timestamp>/.
+          # Set QUARKUS_FLOW_RUNNER_SOURCE_FOLLOW_SYMLINKS=true to also walk the symlinks (each file then scanned 3x).
+          readinessProbe:
+            httpGet:
+              path: /q/health/ready
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 3
+          volumeMounts:
+            # Whole-volume mount (no subPath) so kubelet propagates ConfigMap updates.
+            - name: workflows
+              mountPath: /deployments/workflows
+              readOnly: true
+      volumes:
+        - name: workflows
+          configMap:
+            name: spike-workflows
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: flow-runner
+spec:
+  selector:
+    app: flow-runner
+  ports:
+    - port: 8080
+      targetPort: 8080
