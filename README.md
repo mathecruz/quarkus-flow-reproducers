@@ -6,3 +6,4 @@ Each directory is self-contained and has its own README with setup, steps, and o
 | Reproducer | Summary |
 |---|---|
 | [relative-external-resources](relative-external-resources/) | Runner on Kubernetes: relative `input.schema` endpoints fail to resolve; schema changes in a ConfigMap are ignored |
+| [initiator-identity](initiator-identity/) | Runner: the identity that started an instance is not recorded or emitted; putting it in the input breaks strict schemas |

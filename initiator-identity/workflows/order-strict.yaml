@@ -1,0 +1,20 @@
+# Strict input schema: the workflow accepts exactly {"orderId": "..."}.
+document:
+  dsl: '1.0.0'
+  namespace: repro
+  name: order-strict
+  version: '1.0.0'
+input:
+  schema:
+    format: json
+    document:
+      type: object
+      additionalProperties: false
+      required: [orderId]
+      properties:
+        orderId:
+          type: string
+do:
+  - accept:
+      set:
+        accepted: '${ .orderId }'

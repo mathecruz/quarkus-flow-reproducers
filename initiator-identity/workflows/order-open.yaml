@@ -1,0 +1,10 @@
+# No input schema: accepts the v1-style wrapper {workflowdata, initiatorEntity}.
+document:
+  dsl: '1.0.0'
+  namespace: repro
+  name: order-open
+  version: '1.0.0'
+do:
+  - accept:
+      set:
+        accepted: '${ .workflowdata.orderId }'
